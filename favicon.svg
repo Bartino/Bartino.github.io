@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Stylized Isometric 2x2 LEGO Brick Favicon (Sanzo Wada Yellow #FFF100) -->
+  <!-- Subtle Neobrutalist Offset Shadow -->
+  <polygon points="34,58 10,45 10,27 34,14 58,27 58,45" fill="#11131A" opacity="0.22" />
+
+  <!-- Brick Right Side Face (Deep Ochre Gold) -->
+  <polygon points="32,37 56,25 56,43 32,55" fill="#CCA400" stroke="#11131A" stroke-width="3.2" stroke-linejoin="round" />
+
+  <!-- Brick Left Side Face (Warm Gold Yellow) -->
+  <polygon points="8,25 32,37 32,55 8,43" fill="#E8CA00" stroke="#11131A" stroke-width="3.2" stroke-linejoin="round" />
+
+  <!-- Brick Top Diamond Face (Sanzo Wada Pure Yellow #FFF100) -->
+  <polygon points="32,13 56,25 32,37 8,25" fill="#FFF100" stroke="#11131A" stroke-width="3.2" stroke-linejoin="round" />
+
+  <!-- 4 Crisp Isometric LEGO Studs (Back -> Left/Right -> Front for true 3D overlap) -->
+  <!-- Back Stud (top) -->
+  <g stroke="#11131A" stroke-width="2.4" stroke-linejoin="round">
+    <path d="M26,15 v4 a6,3.2 0 0 0 12,0 v-4 z" fill="#DFBE00" />
+    <ellipse cx="32" cy="15" rx="6" ry="3.2" fill="#FFF76B" />
+  </g>
+  <!-- Left Stud -->
+  <g stroke="#11131A" stroke-width="2.4" stroke-linejoin="round">
+    <path d="M15,20.5 v4 a6,3.2 0 0 0 12,0 v-4 z" fill="#DFBE00" />
+    <ellipse cx="21" cy="20.5" rx="6" ry="3.2" fill="#FFF76B" />
+  </g>
+  <!-- Right Stud -->
+  <g stroke="#11131A" stroke-width="2.4" stroke-linejoin="round">
+    <path d="M37,20.5 v4 a6,3.2 0 0 0 12,0 v-4 z" fill="#DFBE00" />
+    <ellipse cx="43" cy="20.5" rx="6" ry="3.2" fill="#FFF76B" />
+  </g>
+  <!-- Front Stud (bottom) -->
+  <g stroke="#11131A" stroke-width="2.4" stroke-linejoin="round">
+    <path d="M26,26 v4 a6,3.2 0 0 0 12,0 v-4 z" fill="#DFBE00" />
+    <ellipse cx="32" cy="26" rx="6" ry="3.2" fill="#FFF76B" />
+  </g>
+</svg>

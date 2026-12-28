@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF8F1" />
+  <link rel="canonical" href="https://bartino.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <title>Bartosz Kieszkowski — Investment &amp; Strategic Finance Associate</title>
+  <meta name="author" content="Bartosz Kieszkowski" />
+  <meta name="description" content="Bartosz Kieszkowski — Investment & Strategic Finance Associate in Milan. Interactive portfolio with a 2-minute Stonks & options trading simulator, KIBA Intelligence, and Cercfin." />
+
+  <!-- Open Graph / LinkedIn / Social Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Bartosz Kieszkowski" />
+  <meta property="og:url" content="https://bartino.github.io/" />
+  <meta property="og:title" content="Bartosz Kieszkowski — Investment &amp; Strategic Finance" />
+  <meta property="og:description" content="Interactive portfolio &amp; 2-minute Stonks trading simulator. Sales Financial Analyst @ NielsenIQ ($40M+), ex-DNV ($400M+ Strategy &amp; M&amp;A), MSc Quantitative Finance." />
+  <meta property="og:image" content="https://bartino.github.io/og-preview.png" />
+  <meta property="og:image:secure_url" content="https://bartino.github.io/og-preview.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Bartosz Kieszkowski — Investment &amp; Strategic Finance interactive portfolio and Stonks trading simulator" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Bartosz Kieszkowski — Investment &amp; Strategic Finance" />
+  <meta name="twitter:description" content="Interactive portfolio &amp; 2-minute Stonks trading simulator. Sales Financial Analyst @ NielsenIQ, ex-DNV Strategy &amp; M&amp;A, MSc Quantitative Finance." />
+  <meta name="twitter:image" content="https://bartino.github.io/og-preview.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Ubuntu+Sans+Mono:wght@400;500;600;700&family=Ubuntu+Sans:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link mono">Skip to content</a>
+
+  <!-- Sticky Neobrutalist Header + Scroll Progress Rail -->
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="#top" class="brand" aria-current="page">
+        <span class="brand-mark mono" aria-hidden="true">BK</span>
+        <span class="brand-text">
+          <span class="brand-name">Bartosz Kieszkowski<span class="brand-dot" aria-hidden="true"></span></span>
+          <span class="brand-sub mono">INVESTMENT &amp; STRATEGIC FINANCE</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#game-section">Stonks Game</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#hobbies">Offline</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <button id="btn-mobile-menu" class="mobile-menu-btn mono" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">
+        MENU
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer (Android & iPhone) -->
+    <nav id="mobile-nav-drawer" class="mobile-nav-drawer hidden" aria-label="Mobile navigation" hidden>
+      <div class="wrap mobile-nav-grid mono">
+        <a href="#game-section">00 · Stonks Game</a>
+        <a href="#about">01 · About</a>
+        <a href="#experience">02 · Experience</a>
+        <a href="#projects">03 · Projects</a>
+        <a href="#hobbies">04 · Offline</a>
+        <a href="#contact">05 · Contact</a>
+      </div>
+    </nav>
+
+    <div class="nav-rail" aria-hidden="true">
+      <span id="scroll-progress-fill" class="nav-rail-fill"></span>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div id="top"></div>
+
+    <!-- =========================================================
+         HERO: EXPANDABLE 2-MINUTE STONKS SIMULATION MINIGAME
+         Idle animation shows pixel green/red candlesticks +
+         pop-up Pixel "Stonks" guy. Game floor stays hidden until PLAY.
+         ========================================================= -->
+    <section id="game-section" class="hero-section" aria-labelledby="hero-title">
+      <div class="stage-shell">
+        <div id="game-stage" class="game-stage is-idle" aria-live="polite">
+          <!-- IDLE STATE -->
+          <div id="game-idle-layer" class="game-idle-layer">
+            <canvas id="idle-canvas" class="idle-canvas" aria-hidden="true"></canvas>
+
+            <div class="idle-top-bar">
+              <div class="status-group">
+                <span class="pixel-badge badge-yellow">2-MIN MARKET SPRINT</span>
+                <span class="mono status-meta">START: $100,000 · STOCKS + CALLS &amp; PUTS</span>
+              </div>
+              <span id="idle-high-score" class="pixel-badge badge-green hidden"></span>
+            </div>
+
+            <div class="idle-center-grid">
+              <div class="idle-card">
+                <p class="mono idle-kicker">// interactive trading minigame</p>
+                <h1 id="hero-title" class="idle-title">
+                  Turn $100K Into<br />Pure <span class="highlight-stonks">Stonks.</span>
+                </h1>
+                <p class="idle-lead">
+                  Trade randomly generated stocks plus <strong>Call &amp; Put options</strong> with <strong>$100,000</strong> in a fast <strong>2-minute</strong> market sprint.
+                  Press play to expand the trading floor.
+                </p>
+
+                <div class="idle-cta-row">
+                  <button id="btn-play-game" class="btn btn-yellow" type="button">
+                    <span>PLAY SIMULATION</span>
+                    <span class="btn-arrow" aria-hidden="true">→</span>
+                  </button>
+                  <a href="#about" class="btn btn-paper">
+                    <span>ABOUT BARTOSZ</span>
+                    <span class="btn-arrow" aria-hidden="true">↓</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Scrolling Pixel Ticker Bar -->
+            <div class="idle-ticker-bar" aria-hidden="true">
+              <div id="idle-ticker-strip" class="idle-ticker-strip"></div>
+            </div>
+          </div>
+
+          <!-- ACTIVE ENLARGED GAME STATE (Hidden until PLAY is clicked) -->
+          <div id="game-active-layer" class="game-active-layer hidden" hidden>
+            <!-- Top Terminal HUD -->
+            <div class="game-hud">
+              <div class="hud-left">
+                <div class="hud-brand-pill pixel">
+                  <span class="pulse-square is-live" aria-hidden="true"></span>
+                  <span>STONKS FLOOR</span>
+                </div>
+                <div class="timer-block">
+                  <span class="hud-label mono">TIME LEFT</span>
+                  <span id="hud-timer" class="hud-value mono">02:00</span>
+                  <div class="timer-track" aria-hidden="true">
+                    <div id="hud-timer-bar" class="timer-fill"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hud-metrics">
+                <div class="metric-box">
+                  <span class="hud-label mono">NET WORTH</span>
+                  <span id="hud-net-worth" class="hud-value mono">$100,000.00</span>
+                </div>
+                <div class="metric-box">
+                  <span class="hud-label mono">PROFIT / LOSS</span>
+                  <span id="hud-return" class="hud-value mono neutral">$0.00 (0.00%)</span>
+                </div>
+                <div class="metric-box">
+                  <span class="hud-label mono">CASH</span>
+                  <span id="hud-cash" class="hud-value mono">$100,000.00</span>
+                </div>
+                <div class="metric-box">
+                  <span class="hud-label mono">INVESTED</span>
+                  <span id="hud-holdings-value" class="hud-value mono">$0.00</span>
+                </div>
+              </div>
+
+              <div class="hud-controls">
+                <button id="btn-mute" class="hud-btn mono" type="button" title="Toggle 8-bit music & SFX">SFX: ON</button>
+                <button id="btn-speed" class="hud-btn mono" type="button" title="Toggle market speed">1X</button>
+                <button id="btn-pause" class="hud-btn mono" type="button">Pause</button>
+                <button id="btn-finish" class="hud-btn hud-btn-yellow mono" type="button">Finish</button>
+                <button id="btn-exit" class="hud-btn hud-btn-subtle mono" type="button" title="Collapse game (Esc)">Esc</button>
+              </div>
+            </div>
+
+            <!-- Final 10-Second Visual Countdown Badge (Non-blocking) -->
+            <div id="countdown-banner" class="countdown-banner pixel hidden" aria-hidden="true">10</div>
+
+            <!-- Clickable Live News Catalyst Wire -->
+            <div class="news-bar">
+              <span id="news-ticker-badge" class="news-badge pixel">FLOOR OPEN</span>
+              <span id="news-ticker-text" class="news-text">
+                2-minute sprint started! Trade shares or leveraged Call &amp; Put options on the right.
+              </span>
+              <button id="btn-news-jump" class="news-jump mono hidden" type="button">Trade This →</button>
+            </div>
+
+            <!-- 3-Column Trading Grid -->
+            <div class="trading-grid">
+              <!-- Left: Watchlist -->
+              <aside class="panel watchlist-panel" aria-label="Stock watchlist">
+                <div class="panel-header">
+                  <h2 class="pixel">STOCKS</h2>
+                  <span class="panel-meta mono">CLICK TO SELECT</span>
+                </div>
+                <div id="stock-list" class="stock-list"></div>
+              </aside>
+
+              <!-- Center: Pixel Candlestick Chart + Position Strip -->
+              <section class="panel chart-panel" aria-label="Selected stock chart">
+                <div class="selected-stock-header">
+                  <div>
+                    <div class="selected-title-row">
+                      <span id="selected-ticker" class="selected-ticker pixel">---</span>
+                      <span id="selected-sector" class="sector-chip mono">---</span>
+                      <span id="selected-signal" class="signal-chip mono">STEADY</span>
+                    </div>
+                    <p id="selected-name" class="selected-name">Select a stock</p>
+                  </div>
+                  <div class="selected-price-block">
+                    <div id="selected-price" class="selected-price mono">$0.00</div>
+                    <div id="selected-change" class="selected-change mono neutral">0.00%</div>
+                  </div>
+                </div>
+
+                <div id="chart-wrapper" class="chart-wrapper">
+                  <canvas id="stock-chart" class="stock-chart"></canvas>
+                  <div id="chart-tooltip" class="chart-tooltip hidden"></div>
+                </div>
+
+                <div class="position-strip">
+                  <div class="pos-stat">
+                    <span class="pos-label mono">SHARES</span>
+                    <span id="pos-shares" class="pos-val mono">0</span>
+                  </div>
+                  <div class="pos-stat">
+                    <span class="pos-label mono">AVG BUY</span>
+                    <span id="pos-avg-cost" class="pos-val mono">—</span>
+                  </div>
+                  <div class="pos-stat">
+                    <span class="pos-label mono">STOCK VALUE</span>
+                    <span id="pos-value" class="pos-val mono">$0.00</span>
+                  </div>
+                  <div class="pos-stat">
+                    <span class="pos-label mono">OPEN P&amp;L</span>
+                    <span id="pos-pnl" class="pos-val mono neutral">$0.00</span>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Right: Easy 1-Click Stocks + Call/Put Options Desk + Portfolio -->
+              <aside class="panel desk-panel" aria-label="Easy one-click trade desk">
+                <!-- Live Pixel Stonks Reactor Card -->
+                <div class="stonks-reactor">
+                  <canvas id="stonks-mini-canvas" class="stonks-mini-canvas" width="96" height="84" aria-hidden="true"></canvas>
+                  <div class="stonks-reactor-copy">
+                    <div id="stonks-mood-badge" class="pixel stonks-mood-badge">READY TO TRADE</div>
+                    <p id="stonks-mood-line" class="stonks-mood-line">Trade shares or 30s Call &amp; Put options!</p>
+                  </div>
+                </div>
+
+                <!-- 1-Click Stocks + Options Card -->
+                <div class="easy-trade-card">
+                  <!-- Stock Buy -->
+                  <div class="easy-block">
+                    <div class="easy-block-head">
+                      <span class="pixel up">BUY STOCK</span>
+                      <span id="buy-power-hint" class="mono easy-hint">Cash: $100k</span>
+                    </div>
+                    <div class="easy-btn-row">
+                      <button class="trade-pill btn-buy-pill mono" type="button" data-action="buy" data-amount="10000">+$10K</button>
+                      <button class="trade-pill btn-buy-pill mono" type="button" data-action="buy" data-amount="25000">+$25K</button>
+                      <button class="trade-pill btn-buy-pill mono" type="button" data-action="buy" data-pct="0.5">50%</button>
+                      <button class="trade-pill btn-buy-pill is-strong mono" type="button" data-action="buy" data-pct="1">ALL IN</button>
+                    </div>
+                  </div>
+
+                  <!-- Stock Sell -->
+                  <div class="easy-block">
+                    <div class="easy-block-head">
+                      <span class="pixel down">SELL STOCK</span>
+                      <span id="sell-power-hint" class="mono easy-hint">Owned: 0 sh</span>
+                    </div>
+                    <div class="easy-btn-row easy-btn-row-3">
+                      <button class="trade-pill btn-sell-pill mono" type="button" data-action="sell" data-pct="0.25">25%</button>
+                      <button class="trade-pill btn-sell-pill mono" type="button" data-action="sell" data-pct="0.5">50%</button>
+                      <button class="trade-pill btn-sell-pill is-strong mono" type="button" data-action="sell" data-pct="1">SELL ALL</button>
+                    </div>
+                  </div>
+
+                  <!-- Call & Put Options (ATM, 30s Expiry, Leveraged) -->
+                  <div class="easy-block options-block">
+                    <div class="easy-block-head">
+                      <span class="pixel opt-title">OPTIONS · 30s ATM</span>
+                      <span id="option-strike-hint" class="mono easy-hint">Strike: $0.00</span>
+                    </div>
+                    <div class="options-btn-grid">
+                      <button class="trade-pill btn-call-pill mono" type="button" data-option="CALL" data-spend="5000">CALL $5K ↑</button>
+                      <button class="trade-pill btn-call-pill is-strong mono" type="button" data-option="CALL" data-spend="15000">CALL $15K ↑</button>
+                      <button class="trade-pill btn-put-pill mono" type="button" data-option="PUT" data-spend="5000">PUT $5K ↓</button>
+                      <button class="trade-pill btn-put-pill is-strong mono" type="button" data-option="PUT" data-spend="15000">PUT $15K ↓</button>
+                    </div>
+                  </div>
+
+                  <div id="trade-feedback" class="trade-feedback mono" aria-live="polite"></div>
+                </div>
+
+                <!-- Holdings (Stocks + Live Options) & Trade Log -->
+                <div class="activity-card">
+                  <div class="sub-tabs" role="tablist">
+                    <button id="tab-holdings" class="sub-tab mono is-active" type="button" role="tab" aria-selected="true">POSITIONS</button>
+                    <button id="tab-history" class="sub-tab mono" type="button" role="tab" aria-selected="false">LOG</button>
+                  </div>
+                  <div id="holdings-list" class="activity-list"></div>
+                  <div id="history-list" class="activity-list hidden"></div>
+                </div>
+              </aside>
+            </div>
+          </div>
+
+          <!-- RESULTS OVERLAY (Rank vs Outcomes + Surprise Quant Reality Check) -->
+          <div id="game-results-overlay" class="results-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="results-heading">
+            <div class="results-card">
+              <div class="results-top-badges">
+                <span id="res-rank" class="pixel-badge badge-yellow">RANK #—</span>
+                <span id="res-percentile" class="pixel-badge badge-paper">TOP —%</span>
+              </div>
+              <h2 id="results-heading" class="results-title">Market Closed!</h2>
+              <p id="res-verdict-sub" class="results-subtitle">Here is how your discretionary run stacked up on the exact same market.</p>
+
+              <!-- Outcome Comparison Bars (You vs Quant Model vs Market Index vs Random Traders) -->
+              <div id="res-leaderboard" class="res-leaderboard"></div>
+
+              <!-- Compact Metrics Row -->
+              <div class="results-mini-grid mono">
+                <div><span>FINAL WORTH</span><strong id="res-final-worth">$100,000.00</strong></div>
+                <div><span>RETURN</span><strong id="res-profit">0.00%</strong></div>
+                <div><span>TRADES</span><strong id="res-trade-count">0</strong></div>
+                <div><span>BEST RUN</span><strong id="res-high-score">$100,000.00</strong></div>
+              </div>
+
+              <!-- Surprise Quant Finance Reality Check (Never Shown in Advance!) -->
+              <div class="quant-takeaway">
+                <div class="pixel takeaway-head">THE QUANT REALITY CHECK</div>
+                <p id="res-quant-lesson" class="takeaway-body"></p>
+              </div>
+
+              <div class="results-actions">
+                <button id="btn-play-again" class="btn btn-yellow" type="button">
+                  <span>PLAY AGAIN · NEW MARKET</span>
+                  <span class="btn-arrow" aria-hidden="true">→</span>
+                </button>
+                <button id="btn-results-close" class="btn btn-night-ghost" type="button">
+                  <span>BACK TO PROFILE</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         01 · INTERACTIVE INVESTOR DOSSIER (ABOUT & FOCUS)
+         ========================================================= -->
+    <section id="about" class="section chapter" data-meme-sec="about">
+      <div class="wrap reveal">
+        <div class="sec-head">
+          <div class="sec-num" aria-hidden="true">01</div>
+          <div>
+            <p class="mono sec-label">// analyst dossier · positioning, real impact &amp; architecture.</p>
+            <h2 class="display">About &amp; Focus</h2>
+          </div>
+        </div>
+
+        <div class="dossier-grid">
+          <!-- LEFT: Dark Neobrutalist Analyst ID Card -->
+          <aside class="dossier-id-card" aria-label="Bartosz Kieszkowski profile card">
+            <div class="dossier-id-top">
+              <span class="dossier-code pixel">DOSSIER // BK-MIL</span>
+              <span class="dossier-live mono">
+                <span class="pulse-square is-live" aria-hidden="true"></span>
+                MILAN
+              </span>
+            </div>
+
+            <div class="dossier-id-head">
+              <h3 class="dossier-name">Bartosz Kieszkowski</h3>
+              <p class="dossier-role mono">INVESTMENT &amp; STRATEGIC FINANCE</p>
+            </div>
+
+            <dl class="dossier-specs mono">
+              <div class="dossier-spec-row">
+                <dt>TARGETS</dt>
+                <dd>Quant Houses · Modern Finance</dd>
+              </div>
+              <div class="dossier-spec-row">
+                <dt>TRACK</dt>
+                <dd>MSc Quant Finance · UniMi</dd>
+              </div>
+              <div class="dossier-spec-row">
+                <dt>LANGUAGES</dt>
+                <dd>Italian · English · Polish</dd>
+              </div>
+              <div class="dossier-spec-row">
+                <dt>FUEL</dt>
+                <dd class="spec-highlight">Pierogi &amp; Spritz</dd>
+              </div>
+            </dl>
+
+            <div class="dossier-id-metrics">
+              <div class="dossier-metric is-yellow">
+                <span class="dossier-metric-val mono">$40M+</span>
+                <span class="dossier-metric-label mono">PORTFOLIO @ NIQ</span>
+              </div>
+              <div class="dossier-metric">
+                <span class="dossier-metric-val mono">$400M+</span>
+                <span class="dossier-metric-label mono">STRATEGY &amp; M&amp;A @ DNV</span>
+              </div>
+            </div>
+          </aside>
+
+          <!-- RIGHT: Interactive 4-Tab Dossier Terminal -->
+          <div class="dossier-terminal">
+            <div class="dossier-tabs" role="tablist" aria-label="About Bartosz sections">
+              <button class="dossier-tab mono is-active" type="button" role="tab" id="tab-dossier-profile" aria-selected="true" aria-controls="panel-dossier-profile" data-dossier-tab="profile">
+                <span class="tab-num">01</span> PROFILE
+              </button>
+              <button class="dossier-tab mono" type="button" role="tab" id="tab-dossier-impact" aria-selected="false" aria-controls="panel-dossier-impact" data-dossier-tab="impact">
+                <span class="tab-num">02</span> IMPACT
+              </button>
+              <button class="dossier-tab mono" type="button" role="tab" id="tab-dossier-workflow" aria-selected="false" aria-controls="panel-dossier-workflow" data-dossier-tab="workflow">
+                <span class="tab-num">03</span> HOW I WORK
+              </button>
+              <button class="dossier-tab mono" type="button" role="tab" id="tab-dossier-toolkit" aria-selected="false" aria-controls="panel-dossier-toolkit" data-dossier-tab="toolkit">
+                <span class="tab-num">04</span> STACK &amp; HUMAN
+              </button>
+            </div>
+
+            <div class="dossier-body">
+              <!-- TAB 01: PROFILE -->
+              <div id="panel-dossier-profile" class="dossier-panel" role="tabpanel" aria-labelledby="tab-dossier-profile" data-dossier-panel="profile">
+                <p class="mono dossier-kicker">// built for quant houses &amp; tech-forward finance—not legacy retail banks</p>
+                <h3 class="dossier-headline">
+                  I automate the Excel boilerplate so I can focus on the <span class="dossier-underline">actual market signal.</span>
+                </h3>
+                <p class="dossier-copy">
+                  Born in Italy with Polish roots, I bridge <strong>quantitative finance</strong>, <strong>M&amp;A market intelligence</strong>,
+                  and <strong>AI-native engineering</strong>. Currently supporting a <strong>$40M+ commercial portfolio at NielsenIQ</strong> while
+                  completing an <strong>MSc in Quantitative Finance</strong> at Università degli Studi di Milano.
+                </p>
+
+                <div class="dossier-edge-callout">
+                  <span class="pixel edge-tag">UNFAIR ADVANTAGE</span>
+                  <p>
+                    <strong>AI-native—with the math and architecture under the hood.</strong> I'm not scared to ship with AI,
+                    and I don't treat it like a black box: my statistical and IT background lets me audit the code, validate the logic,
+                    and build production finance tools from scratch.
+                  </p>
+                </div>
+
+                <div class="dossier-panel-foot">
+                  <span class="mono dossier-foot-hint">EXPLORE THE DOSSIER TABS ABOVE</span>
+                  <button class="dossier-next-btn mono" type="button" data-dossier-jump="impact">NEXT: REAL IMPACT →</button>
+                </div>
+              </div>
+
+              <!-- TAB 02: IMPACT -->
+              <div id="panel-dossier-impact" class="dossier-panel hidden" role="tabpanel" aria-labelledby="tab-dossier-impact" data-dossier-panel="impact" hidden>
+                <p class="mono dossier-kicker">// concrete wins from dnv &amp; nielseniq</p>
+                <div class="dossier-cases">
+                  <article class="dossier-case">
+                    <div class="dossier-case-head">
+                      <span class="pixel case-badge badge-yellow">DNV · STRATEGY &amp; M&amp;A</span>
+                      <span class="mono case-scope">$400M+ AREA</span>
+                    </div>
+                    <h4>Reverse-Engineered Competitor Databases Into Strategy &amp; M&amp;A Signal</h4>
+                    <p>
+                      Started as an intern and quickly became the go-to technical analyst on leadership's radar—turning fragmented
+                      market research and reverse-engineered competitor databases into multi-year strategy inputs. On M&amp;A work,
+                      <strong>spotted a high-conviction strategic buyer</strong> by uncovering where players were actually winning beneath surface-level reports.
+                    </p>
+                  </article>
+
+                  <article class="dossier-case">
+                    <div class="dossier-case-head">
+                      <span class="pixel case-badge badge-green">NIQ · COMMERCIAL FINANCE</span>
+                      <span class="mono case-scope">$40M+ PORTFOLIO</span>
+                    </div>
+                    <h4>Automated the Seat From Manual Excel Into Live Decision Support</h4>
+                    <p>
+                      Inherited a heavily manual reporting workflow and automated the repetitive spreadsheet layer from end to end.
+                      Transformed the role from an Excel production loop into a <strong>live portfolio watchtower</strong>—partnering directly with
+                      management to design new KPIs and self-serve decision dashboards.
+                    </p>
+                  </article>
+                </div>
+
+                <div class="dossier-panel-foot">
+                  <span class="mono dossier-foot-hint">SEE FULL TIMELINE IN 02 · EXPERIENCE</span>
+                  <button class="dossier-next-btn mono" type="button" data-dossier-jump="workflow">NEXT: HOW I WORK →</button>
+                </div>
+              </div>
+
+              <!-- TAB 03: HOW I WORK -->
+              <div id="panel-dossier-workflow" class="dossier-panel hidden" role="tabpanel" aria-labelledby="tab-dossier-workflow" data-dossier-panel="workflow" hidden>
+                <p class="mono dossier-kicker">// operating thesis</p>
+                <div class="dossier-principles">
+                  <div class="dossier-rule">
+                    <span class="pixel rule-num">01</span>
+                    <div>
+                      <h4>Automate the repetitive layer first</h4>
+                      <p>If a finance seat burns two days a week refreshing spreadsheets, I script the pipeline once and reallocate the bandwidth to decisions, variance, and KPI design.</p>
+                    </div>
+                  </div>
+                  <div class="dossier-rule">
+                    <span class="pixel rule-num">02</span>
+                    <div>
+                      <h4>Reverse-engineer the underlying database</h4>
+                      <p>Consensus slides tell everyone the same story. Real edge in M&amp;A and strategy comes from digging into raw datasets to see where competitors actually hold ground.</p>
+                    </div>
+                  </div>
+                  <div class="dossier-rule">
+                    <span class="pixel rule-num">03</span>
+                    <div>
+                      <h4>Ship with AI, verify with statistics &amp; code</h4>
+                      <p>AI multiplies speed only when you understand the statistical assumptions and software architecture behind what it outputs. I build fast and inspect every layer.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="dossier-panel-foot">
+                  <span class="mono dossier-foot-hint">BUILT FOR MODERN FINANCE TEAMS</span>
+                  <button class="dossier-next-btn mono" type="button" data-dossier-jump="toolkit">NEXT: STACK &amp; HUMAN →</button>
+                </div>
+              </div>
+
+              <!-- TAB 04: STACK & HUMAN -->
+              <div id="panel-dossier-toolkit" class="dossier-panel hidden" role="tabpanel" aria-labelledby="tab-dossier-toolkit" data-dossier-panel="toolkit" hidden>
+                <p class="mono dossier-kicker">// technical stack, credentials &amp; off-terminal specs</p>
+                <div class="dossier-stack-grid">
+                  <div class="stack-group">
+                    <span class="mono stack-label">QUANT &amp; ENGINEERING</span>
+                    <div class="stack-chips mono">
+                      <span>Python</span>
+                      <span>SQL</span>
+                      <span>MATLAB</span>
+                      <span>AI / Agentic Tooling</span>
+                      <span>Web Scraping</span>
+                      <span>Forecasting Pipelines</span>
+                    </div>
+                  </div>
+                  <div class="stack-group">
+                    <span class="mono stack-label">FINANCE &amp; INTELLIGENCE</span>
+                    <div class="stack-chips mono">
+                      <span>Financial Modeling</span>
+                      <span>P&amp;L &amp; FP&amp;A</span>
+                      <span>M&amp;A Target Screening</span>
+                      <span>Power BI</span>
+                      <span>Bloomberg (BMC)</span>
+                      <span>KPI Architecture</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="dossier-human-strip">
+                  <span class="pixel human-pill">OFF THE TERMINAL</span>
+                  <p>
+                    Born in Italy, living on <strong>pierogi &amp; spritz</strong>. Away from the desk: hiking Alpine trails and strumming guitar.
+                  </p>
+                </div>
+
+                <div class="dossier-panel-foot">
+                  <span class="mono dossier-foot-hint">ITALIAN · ENGLISH · POLISH</span>
+                  <button class="dossier-next-btn mono" type="button" data-dossier-jump="profile">BACK TO PROFILE ↺</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dedicated Non-Invasive Pixel "Bull Run" Track along the chapter divider -->
+    <div id="bull-run-strip" class="bull-run-strip" aria-hidden="true" title="Click to trigger a Bull Run!">
+      <canvas id="bull-run-canvas" class="bull-run-canvas"></canvas>
+    </div>
+
+    <!-- =========================================================
+         02 · EXPERIENCE & EDUCATION
+         ========================================================= -->
+    <section id="experience" class="section chapter chapter-after-bull" data-meme-sec="experience">
+      <div class="wrap reveal">
+        <div class="sec-head">
+          <div class="sec-num" aria-hidden="true">02</div>
+          <div>
+            <p class="mono sec-label">// finance roles, m&amp;a analysis, and academic track.</p>
+            <h2 class="display">Experience &amp; Education</h2>
+          </div>
+        </div>
+
+        <!-- Clean Unified Left-to-Right Interactive Career Timeline -->
+        <div id="career-timeline" class="tl-shell">
+          <div class="tl-top">
+            <div class="tl-top-row mono">
+              <span class="tl-range-badge">2021 → PRESENT</span>
+              <div class="tl-top-actions">
+                <button id="btn-timeline-all" class="tl-mini-btn mono" type="button" aria-pressed="false">VIEW ALL 4</button>
+                <button id="btn-timeline-toggle" class="tl-mini-btn is-accent mono" type="button" aria-expanded="true">CLOSE ▴</button>
+              </div>
+            </div>
+
+            <!-- Single Clean Left-to-Right Slider Rail + 4 Clickable Milestone Nodes -->
+            <div class="tl-track-wrap">
+              <div class="tl-line-bg" aria-hidden="true">
+                <div id="timeline-rail-fill" class="tl-line-fill"></div>
+              </div>
+              <input
+                id="career-slider"
+                class="tl-slider-input"
+                type="range"
+                min="0"
+                max="3"
+                step="1"
+                value="3"
+                aria-label="Slide left to right through Bartosz's timeline"
+              />
+
+              <div class="tl-nodes" role="tablist" aria-label="Career milestones">
+                <button class="tl-node" type="button" role="tab" data-tl-step="0" aria-selected="false">
+                  <span class="tl-dot" aria-hidden="true"></span>
+                  <span class="tl-date mono">2021</span>
+                  <span class="tl-title">Started Bachelor</span>
+                  <span class="tl-sub mono">BSc Bicocca</span>
+                </button>
+
+                <button class="tl-node" type="button" role="tab" data-tl-step="1" aria-selected="false">
+                  <span class="tl-dot" aria-hidden="true"></span>
+                  <span class="tl-date mono">MAY 2025</span>
+                  <span class="tl-title">Started at DNV</span>
+                  <span class="tl-sub mono">Data Analyst</span>
+                </button>
+
+                <button class="tl-node" type="button" role="tab" data-tl-step="2" aria-selected="false">
+                  <span class="tl-dot" aria-hidden="true"></span>
+                  <span class="tl-date mono">FALL 2025</span>
+                  <span class="tl-title">Started Master</span>
+                  <span class="tl-sub mono">Meantime · UniMi</span>
+                </button>
+
+                <button class="tl-node is-active" type="button" role="tab" data-tl-step="3" aria-selected="true">
+                  <span class="tl-dot" aria-hidden="true"></span>
+                  <span class="tl-date mono">APR 2026</span>
+                  <span class="tl-title">Switched to NIQ</span>
+                  <span class="tl-sub mono">Current Role</span>
+                </button>
+              </div>
+
+              <!-- Subtle Minimal Parallel Bracket Showing MSc Overlap (Fall 2025 -> Now) -->
+              <div class="tl-overlap-row mono" aria-hidden="true">
+                <div id="tl-overlap-bracket" class="tl-overlap-bracket">
+                  <span>MSc QUANT FINANCE RUNNING IN PARALLEL · 2025–2027</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Openable Detail Drawer (Seamlessly Attached Inside the Same Frame) -->
+          <div id="timeline-cards-stage" class="tl-drawer">
+            <!-- STEP 0: STARTED BACHELOR -->
+            <article class="tl-detail hidden" data-tl-card="0" hidden>
+              <div class="tl-detail-meta mono">
+                <span class="tl-scope-pill">BSc DEGREE</span>
+                <span class="tl-detail-date">2021 — 2024</span>
+                <span class="tl-detail-loc">Milan, Italy</span>
+              </div>
+              <h3>BSc, Economics <span class="work-company">@ Università degli Studi di Milano-Bicocca</span></h3>
+              <ul class="exp-bullets">
+                <li>Built a rigorous quantitative foundation across <strong>micro/macroeconomics, econometrics, corporate finance, and statistical methods</strong>.</li>
+                <li>Developed the mathematical and data-modeling toolkit that later bridged directly into market intelligence, M&amp;A screening, and financial engineering.</li>
+              </ul>
+              <div class="inline-tags mono">
+                <span>Econometrics</span>
+                <span>Corporate Finance</span>
+                <span>Statistics</span>
+                <span>Macro &amp; Markets</span>
+              </div>
+            </article>
+
+            <!-- STEP 1: STARTED AT DNV -->
+            <article class="tl-detail hidden" data-tl-card="1" hidden>
+              <div class="tl-detail-meta mono">
+                <span class="tl-scope-pill is-dark">$400M+ AREA · STRATEGY &amp; M&amp;A</span>
+                <span class="tl-detail-date">MAY 2025 — APR 2026</span>
+                <span class="tl-detail-loc">Milan, Italy</span>
+              </div>
+              <h3>Data Analyst <span class="work-company">@ DNV</span></h3>
+              <ul class="exp-bullets">
+                <li>Partnered directly with the Director and global leadership on multi-year strategy, market intelligence, and M&amp;A across EMEA, APAC, and the Americas.</li>
+                <li><strong>Reverse-engineered competitor databases</strong> and fragmented market research into concrete growth strategy inputs and self-serve BI dashboards.</li>
+                <li>Evaluated niche assurance <strong>M&amp;A targets</strong> for due diligence—spotting a high-conviction strategic buyer by uncovering where competitors truly won.</li>
+              </ul>
+              <div class="inline-tags mono">
+                <span>M&amp;A Due Diligence</span>
+                <span>Market Intelligence</span>
+                <span>Global Strategy</span>
+                <span>Self-Serve BI</span>
+              </div>
+            </article>
+
+            <!-- STEP 2: STARTED MASTER MEANTIME -->
+            <article class="tl-detail hidden" data-tl-card="2" hidden>
+              <div class="tl-detail-meta mono">
+                <span class="tl-scope-pill">IN PARALLEL WITH WORK</span>
+                <span class="tl-detail-date">2025 — 2027 · IN PROGRESS</span>
+                <span class="tl-detail-loc">Milan, Italy</span>
+              </div>
+              <h3>MSc, Quantitative Finance <span class="work-company">@ Università degli Studi di Milano</span></h3>
+              <ul class="exp-bullets">
+                <li>Started graduate specialization in <strong>quantitative asset pricing, stochastic modeling, derivatives, risk management, and empirical financial markets</strong> while working full-time at DNV and NIQ.</li>
+                <li>Completed <strong>Bloomberg Market Concepts (BMC)</strong> and <strong>MATLAB Coding</strong> certifications alongside coursework and corporate finance delivery.</li>
+              </ul>
+              <div class="inline-tags mono">
+                <span>Stochastic Modeling</span>
+                <span>Derivatives &amp; Pricing</span>
+                <span>Risk Management</span>
+                <span>Bloomberg &amp; MATLAB</span>
+              </div>
+            </article>
+
+            <!-- STEP 3: SWITCHED TO NIELSENIQ -->
+            <article class="tl-detail" data-tl-card="3">
+              <div class="tl-detail-meta mono">
+                <span class="tl-scope-pill is-live-pill"><span class="pulse-square is-live" aria-hidden="true"></span> CURRENT · $40M+ PORTFOLIO</span>
+                <span class="tl-detail-date">APR 2026 — PRESENT</span>
+                <span class="tl-detail-loc">Milan, Italy</span>
+              </div>
+              <h3>Sales Financial Analyst <span class="work-company">@ NielsenIQ (NIQ)</span></h3>
+              <ul class="exp-bullets">
+                <li>Commercial finance partner to leadership across Technology &amp; Durables and New Verticals—owning financial planning, P&amp;L analysis, and revenue forecasting.</li>
+                <li><strong>Automated the manual Excel reporting cycle</strong>, shifting the seat from repetitive spreadsheet maintenance into live portfolio monitoring.</li>
+                <li>Partnering directly with management to build new KPIs, seller dashboards, and AI-enabled automated variance &amp; demand-forecasting tools—while continuing the MSc in parallel.</li>
+              </ul>
+              <div class="inline-tags mono">
+                <span>P&amp;L &amp; FP&amp;A</span>
+                <span>Revenue Forecasting</span>
+                <span>AI Finance Tools</span>
+                <span>Power BI &amp; Excel</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="tl-cert-bar mono" aria-label="Certifications">
+            <span class="cred-label pixel">CERTIFIED //</span>
+            <div class="cred-items">
+              <span class="cred-chip"><strong>Bloomberg</strong> Market Concepts (BMC)</span>
+              <span class="cred-chip"><strong>MATLAB</strong> Coding Onramp</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         03 · PROJECTS (KIBA INTELLIGENCE, CERCFIN, STONKS SPRINT)
+         ========================================================= -->
+    <section id="projects" class="section chapter" data-meme-sec="projects">
+      <div class="wrap reveal">
+        <div class="sec-head sec-head-with-rocket">
+          <div class="sec-num" aria-hidden="true">03</div>
+          <div>
+            <p class="mono sec-label">// real financial intelligence &amp; automation systems i built.</p>
+            <h2 class="display">Selected Projects</h2>
+          </div>
+          <!-- Non-invasive Stonk Rocket Sky Stage (contained cleanly in header open space) -->
+          <div id="rocket-sky-stage" class="rocket-sky-stage" aria-hidden="true" title="Click to launch rocket!">
+            <canvas id="rocket-sky-canvas" class="rocket-sky-canvas"></canvas>
+          </div>
+        </div>
+
+        <div class="os-grid">
+          <!-- KIBA INTELLIGENCE -->
+          <article class="os-card card-accent-green">
+            <header class="os-head">
+              <h3 class="os-name">
+                <a href="https://github.com/Bartino/kiba-intelligence" target="_blank" rel="noopener noreferrer" class="os-name-link">
+                  <span>KIBA Intelligence</span>
+                  <span class="os-arrow" aria-hidden="true">↗</span>
+                </a>
+              </h3>
+              <span class="pixel-badge badge-green">M&amp;A ANALYTICS</span>
+            </header>
+            <p class="os-desc">
+              Full-stack market intelligence and M&amp;A analytics platform built for the Italian &amp; European
+              <strong>TIC (Testing, Inspection &amp; Certification)</strong> industry. Maps certification bodies,
+              ISO/UNI standards, ATECO industry taxonomy, Italy geo-regional coverage, cross-sell funnels, and
+              saved European M&amp;A target dossiers inside a FastAPI + pandas backend and bilingual React SPA.
+            </p>
+            <div class="os-tags mono">
+              <span>FastAPI</span>
+              <span>Python / pandas</span>
+              <span>React + Recharts</span>
+              <span>SQLite</span>
+              <span>Docker</span>
+            </div>
+          </article>
+
+          <!-- CERCFIN (WASTED) -->
+          <article class="os-card card-accent-yellow">
+            <header class="os-head">
+              <h3 class="os-name">
+                <a href="https://github.com/Bartino/cercfin" target="_blank" rel="noopener noreferrer" class="os-name-link">
+                  <span>Cercfin (WASTED)</span>
+                  <span class="os-arrow" aria-hidden="true">↗</span>
+                </a>
+              </h3>
+              <span class="pixel-badge badge-yellow">AI FINANCE AGENT</span>
+            </header>
+            <p class="os-desc">
+              Self-hosted Milan pure-finance career engine tracking <strong>93 Milan finance firms</strong>
+              (investment banks, PE/VC funds, asset managers, insurers, Big 4/FS consulting) plus LinkedIn.
+              Includes a Gemini autopilot agent, strict 1-page ATS PDF CV tailoring (EN/IT), vision-guided
+              Playwright auto-fill, a 6-column Kanban tracker with Gmail IMAP sync, and an MCP server.
+            </p>
+            <div class="os-tags mono">
+              <span>Next.js / TS</span>
+              <span>Gemini Agent</span>
+              <span>Playwright</span>
+              <span>ATS PDF Engine</span>
+              <span>MCP Server</span>
+            </div>
+          </article>
+
+          <!-- 2-MINUTE STONKS SPRINT -->
+          <article class="os-card card-accent-red os-card-wide">
+            <header class="os-head">
+              <h3 class="os-name">
+                <a href="#game-section" class="os-name-link">
+                  <span>2-Minute Stonks Sprint</span>
+                  <span class="os-arrow" aria-hidden="true">↑</span>
+                </a>
+              </h3>
+              <span class="pixel-badge badge-red">PLAYABLE LIVE</span>
+            </header>
+            <p class="os-desc">
+              The zero-dependency trading simulator right at the top of this page: procedural stock
+              generation, pixel green/red candlesticks, short-dated Call &amp; Put options, 1-click sizing,
+              and a live pixel-art Stonks guy reacting to your P&amp;L.
+            </p>
+            <div class="os-tags mono">
+              <span>JavaScript</span>
+              <span>Canvas 2D Pixel Art</span>
+              <span>Options Pricing</span>
+              <span>Zero Build</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         04 · HOBBIES & INTERESTS (HIGH-CONTRAST NIGHT BAND)
+         Left: Hand-Crafted Pixel-Art Interactive Showcase (Hover-Switched)
+         Right: 4 Equal-Height Cards (Hiking, Guitar, AI Tools, PC Gaming)
+         ========================================================= -->
+    <section id="hobbies" class="section night-band" data-meme-sec="hobbies">
+      <div class="wrap reveal">
+        <div class="sec-head">
+          <div class="sec-num" aria-hidden="true">04</div>
+          <div>
+            <p class="mono sec-label">// offline mode. mountains, stratocaster chords, builds &amp; pc gaming.</p>
+            <h2 class="display">Offline &amp; Hobbies</h2>
+          </div>
+        </div>
+
+        <div class="night-grid">
+          <!-- LEFT: Hand-Crafted Crisp Pixel-Art Viewer (Constant Height, Matches Right Column) -->
+          <div class="offline-viewer">
+            <div class="ps2-screen-wrap">
+              <canvas id="offline-ps2-canvas" class="ps2-canvas" width="639" height="426"></canvas>
+              <div class="ps2-scanlines" aria-hidden="true"></div>
+            </div>
+
+            <!-- Constant-Height Bottom Control Strip (Guitar Chords on Guitar, Scene Readout on Others) -->
+            <div class="viewer-footer-bar">
+              <div id="scene-status-bar" class="scene-status-bar mono">
+                <span id="scene-status-tag" class="scene-status-pill pixel">01 · HIKE</span>
+              </div>
+
+              <div id="guitar-chord-bar" class="chord-deck hidden" role="group" aria-label="Guitar chords">
+                <button class="chord-btn pixel" type="button" data-chord="C">C</button>
+                <button class="chord-btn pixel" type="button" data-chord="G">G</button>
+                <button class="chord-btn pixel" type="button" data-chord="D">D</button>
+                <button class="chord-btn pixel" type="button" data-chord="E">E</button>
+                <button class="chord-btn pixel" type="button" data-chord="F">F</button>
+                <button class="chord-btn pixel" type="button" data-chord="A">A</button>
+                <button class="chord-btn pixel" type="button" data-chord="B">B</button>
+                <button id="btn-guitar-jam" class="chord-btn chord-jam-btn pixel" type="button" title="Play a clean Strat chord progression">♪ JAM</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: 4 Equal-Height, Equal-Width Hobby Cards -->
+          <div class="hobby-list">
+            <div class="hobby-item hobby-interactive is-active-hobby" data-hobby-scene="hike" tabindex="0">
+              <span class="mono hobby-num">01</span>
+              <div class="hobby-body">
+                <div class="hobby-title-row">
+                  <h4>Hiking</h4>
+                  <span class="hobby-state-tag mono">VIEWING</span>
+                </div>
+                <p>Chasing Alpine ridges, crisp altitude air, and clearing my head completely off-grid on mountain trails.</p>
+              </div>
+            </div>
+
+            <div class="hobby-item hobby-interactive" data-hobby-scene="guitar" tabindex="0">
+              <span class="mono hobby-num">02</span>
+              <div class="hobby-body">
+                <div class="hobby-title-row">
+                  <h4>Playing Guitar</h4>
+                  <span class="hobby-state-tag mono">KEYS: C–B</span>
+                </div>
+                <p>Plugged into my black &amp; white Stratocaster—hover and press <strong>C, G, D, E, F, A, B</strong> to strum chords.</p>
+              </div>
+            </div>
+
+            <div class="hobby-item hobby-interactive" data-hobby-scene="builder" tabindex="0">
+              <span class="mono hobby-num">03</span>
+              <div class="hobby-body">
+                <div class="hobby-title-row">
+                  <h4>AI &amp; Finance Side Tools</h4>
+                  <span class="hobby-state-tag mono">HOVER</span>
+                </div>
+                <p>Prototyping web scrapers, data pipelines, and agentic workflows to solve real finance pain points.</p>
+              </div>
+            </div>
+
+            <div class="hobby-item hobby-interactive" data-hobby-scene="gaming" tabindex="0">
+              <span class="mono hobby-num">04</span>
+              <div class="hobby-body">
+                <div class="hobby-title-row">
+                  <h4>PC Gaming</h4>
+                  <span class="hobby-state-tag mono">HOVER</span>
+                </div>
+                <p>Competitive PC gaming to unwind—queueing Counter-Strike 2 matches, strategy titles, and late-night lobbies.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         05 · CONTACT / APRÈS
+         ========================================================= -->
+    <section id="contact" class="section apres" data-meme-sec="contact">
+      <div class="wrap reveal">
+        <p class="apres-kicker mono"><span class="apres-diamond" aria-hidden="true">◆</span> OPEN TO INVESTMENT &amp; FINANCE OPPORTUNITIES · MILAN / EUROPE</p>
+        <h2 class="display apres-title">Looking for an Investment or Strategic Finance Associate who also builds?</h2>
+        <p class="lede">Reach out directly on LinkedIn or grab my profile link below. Happy to chat finance, M&amp;A, or quantitative tooling.</p>
+
+        <div class="apres-links">
+          <a href="https://www.linkedin.com/in/bartkwk/" target="_blank" rel="noopener noreferrer" class="btn btn-yellow">
+            <span>CONNECT ON LINKEDIN</span>
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+          <button id="copy-email-btn" class="copy-email" type="button" data-email="https://www.linkedin.com/in/bartkwk/">
+            <span id="copy-email-text">linkedin.com/in/bartkwk</span>
+          </button>
+          <span id="copy-email-hint" class="mono copy-hint">click to copy profile link</span>
+        </div>
+
+        <p class="mono apres-social">
+          <a href="https://www.linkedin.com/in/bartkwk/" target="_blank" rel="noopener noreferrer" class="textlink">LinkedIn</a>
+          <span aria-hidden="true"> · </span>
+          <a href="https://github.com/Bartino" target="_blank" rel="noopener noreferrer" class="textlink">GitHub (@Bartino)</a>
+          <span aria-hidden="true"> · </span>
+          <a href="#top" class="textlink">Back to top ↑</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner mono">
+      <span>© 2026 BARTOSZ KIESZKOWSKI</span>
+    </div>
+  </footer>
+
+  <script src="game.js"></script>
+</body>
+</html>
